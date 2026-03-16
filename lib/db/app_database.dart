@@ -50,12 +50,38 @@
 //     await db.execute('''
 //     CREATE TABLE diagnosis(
 //       id INTEGER PRIMARY KEY AUTOINCREMENT,
+
 //       animal_id TEXT,
+
+//       body_temperature REAL,
+//       heart_rate REAL,
+//       activity_level REAL,
+//       feeding_frequency REAL,
+//       respiration_rate REAL,
+//       ambient_temperature REAL,
+//       humidity REAL,
+//       movement_speed REAL,
+//       hour REAL,
+//       temp_rolling_mean REAL,
+//       activity_rolling_mean REAL,
+
 //       health_state TEXT,
 //       reproductive_state TEXT,
-//       created_at TEXT
+
+//       created_at TEXT,
+
+//       FOREIGN KEY (animal_id) REFERENCES animals(id)
 //     )
 //     ''');
+
+//     /// CREATE DEFAULT ADMIN
+//     await db.insert("users", {
+//       "username": "admin",
+//       "password": "admin123",
+//       "role": "admin",
+//       "full_name": "System Administrator",
+//       "created_at": DateTime.now().toString(),
+//     });
 //   }
 // }
 
@@ -86,10 +112,10 @@ class AppDatabase {
     await db.execute('''
     CREATE TABLE users(
       id INTEGER PRIMARY KEY AUTOINCREMENT,
-      username TEXT UNIQUE,
-      password TEXT,
-      role TEXT,
-      full_name TEXT,
+      username TEXT UNIQUE NOT NULL,
+      password TEXT NOT NULL,
+      role TEXT NOT NULL,
+      full_name TEXT NOT NULL,
       created_at TEXT
     )
     ''');
@@ -98,11 +124,12 @@ class AppDatabase {
     await db.execute('''
     CREATE TABLE animals(
       id TEXT PRIMARY KEY,
-      name TEXT,
+      name TEXT NOT NULL,
       species TEXT,
       category TEXT,
       sex TEXT,
       age INTEGER,
+      image TEXT,
       created_at TEXT
     )
     ''');
@@ -135,13 +162,13 @@ class AppDatabase {
     )
     ''');
 
-    /// CREATE DEFAULT ADMIN
+    /// DEFAULT ADMIN ACCOUNT
     await db.insert("users", {
       "username": "admin",
       "password": "admin123",
       "role": "admin",
       "full_name": "System Administrator",
-      "created_at": DateTime.now().toString(),
+      "created_at": DateTime.now().toIso8601String(),
     });
   }
 }
